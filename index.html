@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASTRAWIN INDIA PVT. LTD.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        /* ----- RESET & BASE (same as before) ----- */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter',sans-serif; background:#fff; color:#0f172a; transition:background 0.3s,color 0.3s; }
+        .dark body { background:#020617; color:#f8fafc; }
+
+        /* ----- SECTION ALTERNATION (light blue/cyan) ----- */
+        .section-alt { background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%); }
+        .dark .section-alt { background: #0f172a; }
+
+        /* ----- GRADIENTS (Blue + Emerald) ----- */
+        .gradient-text { background: linear-gradient(135deg, #2563eb, #10b981, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gradient-bg { background: linear-gradient(135deg, #2563eb, #10b981, #06b6d4); }
+
+        /* ----- ANIMATIONS (all preserved) ----- */
+        .floating { position:absolute; border-radius:50%; background:radial-gradient(circle,rgba(37,99,235,0.08),transparent 70%); width:300px; height:300px; animation:float 8s infinite alternate ease-in-out; z-index:0; }
+        @keyframes float { 0%{transform:translate(0,0) scale(1);} 100%{transform:translate(40px,-30px) scale(1.1);} }
+        .timeline-line { position:relative; padding-left:30px; border-left:3px solid #2563eb; }
+        .timeline-dot { position:absolute; left:-9px; width:16px; height:16px; background:#2563eb; border-radius:999px; border:3px solid #fff; }
+        .dark .timeline-dot { border-color:#020617; }
+        .back-top { position:fixed; bottom:30px; right:30px; background:#2563eb; color:#fff; width:48px; height:48px; border-radius:999px; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(37,99,235,0.4); cursor:pointer; border:none; transition:0.2s; z-index:999; }
+        .back-top:hover { transform:translateY(-4px); }
+        .progress-bar { height:3px; background:linear-gradient(90deg,#2563eb,#10b981,#06b6d4); transform-origin:0%; position:fixed; top:0; left:0; width:100%; z-index:9999; transition:transform 0.1s; }
+        .card-hover { transition:all 0.3s ease; }
+        .card-hover:hover { transform:translateY(-8px); box-shadow:0 20px 40px -12px rgba(0,0,0,0.15); }
+        .dark .card-hover:hover { box-shadow:0 20px 40px -12px rgba(0,0,0,0.5); }
+        .shake-hover:hover { animation:shake 0.5s ease-in-out; }
+        @keyframes shake { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-6px);} 40%{transform:translateX(6px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(4px);} }
+        .fade-up { opacity:0; transform:translateY(30px); transition:all 0.6s ease; }
+        .fade-up.visible { opacity:1; transform:translateY(0); }
+        .slide-left { opacity:0; transform:translateX(-40px); transition:all 0.6s ease; }
+        .slide-left.visible { opacity:1; transform:translateX(0); }
+        .slide-right { opacity:0; transform:translateX(40px); transition:all 0.6s ease; }
+        .slide-right.visible { opacity:1; transform:translateX(0); }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+        @keyframes slideIn { from{opacity:0;transform:translateX(-30px);} to{opacity:1;transform:translateX(0);} }
+        .swiper-slide { width:auto; }
+
+        /* ----- DARK MODE OVERRIDES ----- */
+        .dark .bg-white { background-color:#0f172a; }
+        .dark .border-gray-200 { border-color:#1e293b; }
+        .dark .text-gray-600 { color:#94a3b8; }
+        .dark .text-gray-900 { color:#f8fafc; }
+        .dark .bg-gray-50 { background-color:#1e293b; }
+        .dark .shadow-lg { box-shadow:0 10px 30px -10px rgba(0,0,0,0.6); }
+        .dark .shadow-xl { box-shadow:0 20px 40px -12px rgba(0,0,0,0.6); }
+
+        /* ----- MODAL ----- */
+        .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; z-index:9999; padding:20px; animation:fadeIn 0.3s; }
+        .modal-content { background:#fff; max-width:600px; width:100%; max-height:80vh; overflow-y:auto; border-radius:24px; padding:32px; box-shadow:0 30px 60px rgba(0,0,0,0.3); position:relative; animation:fadeInUp 0.3s; }
+        .dark .modal-content { background:#0f172a; color:#f8fafc; }
+        .modal-close { position:absolute; top:16px; right:16px; background:none; border:none; font-size:28px; cursor:pointer; color:#64748b; transition:0.2s; }
+        .modal-close:hover { color:#ef4444; transform:scale(1.1); }
+
+        /* ----- VIDEO GRID (responsive) ----- */
+        .video-container { position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:16px; }
+        .video-container iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script type="text/babel">
+        // ----- DATA (unchanged) -----
+        const servicesData = [
+            { icon: '💻', name: 'Software Solutions', desc: 'Custom enterprise software development' },
+            { icon: '📡', name: 'IoT Systems', desc: 'Smart connected device ecosystems' },
+            { icon: '🔒', name: 'Cybersecurity', desc: 'Advanced threat protection' },
+            { icon: '⚙️', name: 'Managed IT Services', desc: 'End-to-end IT management' },
+            { icon: '🏗️', name: 'Infrastructure Management', desc: 'Scalable and reliable IT systems' },
+            { icon: '🚀', name: 'Next-Gen Workspace', desc: 'Future-ready digital workplace' }
+        ];
+
+        const whyChooseData = [
+            { icon: '👥', title: 'Expert Team', desc: 'Certified professionals with deep expertise' },
+            { icon: '💡', title: 'Innovative Solutions', desc: 'Cutting-edge technology implementation' },
+            { icon: '🛡️', title: 'Security First', desc: 'Enterprise-grade security protocols' },
+            { icon: '⚡', title: 'Fast Delivery', desc: 'Agile methodology and rapid deployment' },
+            { icon: '🤝', title: 'Customer Partnership', desc: 'Long-term collaborative relationships' },
+            { icon: '🔮', title: 'Future Ready', desc: 'Prepared for tomorrow\'s challenges' }
+        ];
+
+        const projectsData = [
+            { category: 'Automotive', name: 'Nissan QA NAVI', desc: 'Real-time quality inspection and production monitoring', tech: 'IoT, AI, Vision Systems', outcome: 'Improved inspection accuracy, minimized production defects, and enhanced overall product quality' },
+            { category: 'Automotive', name: 'Piolax QPulse', desc: 'AI-driven quality control transformation', tech: 'AI, Machine Learning', outcome: 'Increased production efficiency, reduced errors, and improved product consistency' },
+            { category: 'Automotive', name: 'Yamaha Motors', desc: 'Real-time monitoring of welding operations', tech: 'IoT, Analytics', outcome: 'Improved welding process reliability, reduced downtime, and optimized maintenance schedules' },
+            { category: 'Healthcare', name: 'SRM Institute of Medical Sciences', desc: 'Comprehensive hospital IT infrastructure', tech: 'Network, Servers', outcome: 'High availability and seamless operations across critical hospital systems' },
+            { category: 'Healthcare', name: 'Adyar Cancer Institute', desc: 'Complete IT infrastructure implementation', tech: 'Servers, Security', outcome: 'Enhanced data accessibility, reliability, and centralized monitoring' },
+            { category: 'Healthcare', name: 'ARC Fertility Centre', desc: 'Firewall, Wi-Fi, Server, Storage integration', tech: 'Network, Security', outcome: 'Fully integrated IT environment with secure connectivity and reliable communication' },
+            { category: 'Healthcare', name: 'Melmaruvathur Institute', desc: 'Server deployment for hospital operations', tech: 'Servers', outcome: 'Enhanced computing capacity and reliable data management' },
+            { category: 'Healthcare', name: 'AP Hospital, Salem', desc: 'Firewall deployment for network security', tech: 'Security', outcome: 'Enhanced network security, regulatory compliance, and safe data access' },
+            { category: 'Education', name: 'SRM Group of Colleges', desc: 'Campus-wide networking and IT infrastructure', tech: 'Network, Firewall', outcome: 'Fully connected and digitally enabled educational environment' },
+            { category: 'Education', name: 'Jeppiaar Engineering College', desc: 'Interactive panels, CCTV, and Wi-Fi deployment', tech: 'AV, Security', outcome: 'Seamless digital learning environment with enhanced security and connectivity' },
+            { category: 'Education', name: 'SRM Valliammai College', desc: 'Networking and Firewall for campus security', tech: 'Network, Security', outcome: 'Fully connected, secure, and efficient educational environment' },
+            { category: 'Manufacturing', name: 'Rice Mills, Thiruvarur', desc: 'Wi-Fi, Access Points, and CCTV for operations', tech: 'Network, Security', outcome: 'Improved operational visibility, secure production monitoring, and enhanced workflow efficiency' },
+            { category: 'Manufacturing', name: 'Bonfiglioli', desc: 'Networking and Wi-Fi for industrial operations', tech: 'Network', outcome: 'Reliable network supporting daily operations and internal communication' },
+            { category: 'Manufacturing', name: 'Mechatronics & Mechair', desc: 'Networking, Firewall, Access Points', tech: 'Network, Security', outcome: 'Secure, connected, and high-performance IT environment' },
+            { category: 'Retail', name: 'Shri Balaji Motors', desc: 'Attendance system, CCTV, and networking', tech: 'HR, Security', outcome: 'Streamlined workforce management, improved security, and connected operations' },
+            { category: 'Retail', name: 'Sweet Kaaram Coffee', desc: 'Networking, Wi-Fi, and Firewall for business', tech: 'Network, Security', outcome: 'Secure and reliable network environment supporting business growth' },
+            { category: 'Enterprise', name: 'ARS', desc: 'Enterprise-grade firewall deployment', tech: 'Security', outcome: 'Strengthened data security and reliable network protection for enterprise operations' }
+        ];
+
+        const stats = [
+            { value: 120, label: 'Projects Delivered' },
+            { value: 80, label: 'Happy Clients' },
+            { value: 8, label: 'Years of Excellence' },
+            { value: 45, label: 'Expert Team' }
+        ];
+
+        const timeline = [
+            { year: '2016', title: 'Founded', desc: 'Astrawin India Pvt. Ltd. established with a vision for innovation' },
+            { year: '2018', title: 'IoT & AI Integration', desc: 'Pioneered IoT solutions and AI-driven analytics' },
+            { year: '2020', title: 'Cybersecurity Practice', desc: 'Launched enterprise-grade cybersecurity services' },
+            { year: '2025', title: 'Next-Gen Workspace', desc: 'Transforming workplaces with cutting-edge technology' }
+        ];
+
+        // YouTube video IDs (you can replace these with your own)
+        const videoIds = [
+            'dQw4w9WgXcQ', // Example – replace with your actual videos
+            'J---aiyznGQ',
+            'tgbNymZ7vqY'
+        ];
+
+        // ----- REACT COMPONENTS (same as before) -----
+        class CountUp extends React.Component {
+            constructor(props) {
+                super(props);
+                this.state = { count: 0 };
+                this.interval = null;
+            }
+            componentDidMount() {
+                const { end, duration = 2 } = this.props;
+                const steps = 60;
+                const increment = end / steps;
+                let current = 0;
+                this.interval = setInterval(() => {
+                    current += increment;
+                    if (current >= end) {
+                        current = end;
+                        clearInterval(this.interval);
+                    }
+                    this.setState({ count: Math.floor(current) });
+                }, (duration * 1000) / steps);
+            }
+            componentWillUnmount() {
+                clearInterval(this.interval);
+            }
+            render() {
+                return <span>{this.state.count}{this.props.suffix || ''}</span>;
+            }
+        }
+
+        class ScrollProgress extends React.Component {
+            constructor(props) {
+                super(props);
+                this.state = { progress: 0 };
+                this.handleScroll = this.handleScroll.bind(this);
+            }
+            componentDidMount() {
+                window.addEventListener('scroll', this.handleScroll);
+            }
+            componentWillUnmount() {
+                window.removeEventListener('scroll', this.handleScroll);
+            }
+            handleScroll() {
+                const total = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = total > 0 ? (window.scrollY / total) * 100 : 0;
+                this.setState({ progress });
+            }
+            render() {
+                return <div className="progress-bar" style={{ transform: `scaleX(${this.state.progress/100})` }} />;
+            }
+        }
+
+        class BackToTop extends React.Component {
+            constructor(props) {
+                super(props);
+                this.state = { visible: false };
+                this.handleScroll = this.handleScroll.bind(this);
+            }
+            componentDidMount() {
+                window.addEventListener('scroll', this.handleScroll);
+            }
+            componentWillUnmount() {
+                window.removeEventListener('scroll', this.handleScroll);
+            }
+            handleScroll() {
+                this.setState({ visible: window.scrollY > 400 });
+            }
+            scrollToTop() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            render() {
+                if (!this.state.visible) return null;
+                return <button className="back-top" onClick={this.scrollToTop}>↑</button>;
+            }
+        }
+
+        class ProjectModal extends React.Component {
+            render() {
+                const { project, onClose } = this.props;
+                if (!project) return null;
+                return (
+                    <div className="modal-overlay" onClick={onClose}>
+                        <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                            <button className="modal-close" onClick={onClose}>×</button>
+                            <h2 className="text-3xl font-bold text-blue-600 mb-2">{project.name}</h2>
+                            <span className="inline-block bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 text-sm font-semibold px-3 py-1 rounded-full mb-4">{project.category}</span>
+                            <p className="text-gray-700 dark:text-gray-300 mb-4"><strong>Description:</strong> {project.desc}</p>
+                            <p className="text-gray-700 dark:text-gray-300 mb-4"><strong>Technology:</strong> {project.tech}</p>
+                            <p className="text-gray-700 dark:text-gray-300"><strong>Outcome:</strong> {project.outcome}</p>
+                        </div>
+                    </div>
+                );
+            }
+        }
+
+        class Navbar extends React.Component {
+            constructor(props) {
+                super(props);
+                this.state = { scrolled: false, mobileOpen: false };
+                this.handleScroll = this.handleScroll.bind(this);
+            }
+            componentDidMount() {
+                window.addEventListener('scroll', this.handleScroll);
+            }
+            componentWillUnmount() {
+                window.removeEventListener('scroll', this.handleScroll);
+            }
+            handleScroll() {
+                this.setState({ scrolled: window.scrollY > 50 });
+            }
+            toggleMobile() {
+                this.setState(prev => ({ mobileOpen: !prev.mobileOpen }));
+            }
+            render() {
+                const { dark, toggleTheme } = this.props;
+                const { scrolled, mobileOpen } = this.state;
+                const links = [
+                    { to: '#/', label: 'Home' },
+                    { to: '#about', label: 'About' },
+                    { to: '#services', label: 'Services' },
+                    { to: '#projects', label: 'Projects' },
+                    { to: '#videos', label: 'Videos' },
+                    { to: '#contact', label: 'Contact' }
+                ];
+                return (
+                    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+                        scrolled ? 'bg-white/80 dark:bg-[#020617]/80 backdrop-blur-md shadow-lg' : 'bg-transparent'
+                    }`}>
+                        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+                            <a href="#/" className="flex items-center gap-2">
+                                <span className="text-2xl font-bold text-blue-600">ASTRAWIN</span>
+                                <span className="text-xs font-light text-gray-600 dark:text-gray-400 hidden sm:inline">INDIA PVT. LTD.</span>
+                            </a>
+                            <div className="hidden md:flex items-center gap-8 text-sm font-medium">
+                                {links.map(link => (
+                                    <a key={link.to} href={link.to} className="hover:text-blue-600 transition relative group">
+                                        {link.label}
+                                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full" />
+                                    </a>
+                                ))}
+                                <button onClick={toggleTheme} className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 text-xl">
+                                    {dark ? '☀️' : '🌙'}
+                                </button>
+                            </div>
+                            <button onClick={() => this.toggleMobile()} className="md:hidden text-2xl p-2 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-lg transition">
+                                ☰
+                            </button>
+                        </div>
+                        {mobileOpen && (
+                            <div className="md:hidden border-t border-gray-200 dark:border-gray-800 py-4 px-6 space-y-2">
+                                {links.map(link => (
+                                    <a key={link.to} href={link.to} className="block hover:text-blue-600 transition" onClick={() => this.toggleMobile()}>
+                                        {link.label}
+                                    </a>
+                                ))}
+                                <button onClick={() => { toggleTheme(); this.toggleMobile(); }} className="mt-2 p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 text-xl">
+                                    {dark ? '☀️' : '🌙'}
+                                </button>
+                            </div>
+                        )}
+                    </nav>
+                );
+            }
+        }
+
+        const Footer = () => (
+            <footer className="border-t border-gray-200 dark:border-gray-800 pt-8 text-center text-sm text-gray-600 dark:text-gray-400">
+                <p>© 2025 ASTRAWIN INDIA PVT. LTD. — All rights reserved.</p>
+                <div className="flex justify-center gap-6 mt-2">
+                    <span className="cursor-pointer hover:text-blue-600">Privacy & Policy</span>
+                    <span className="cursor-pointer hover:text-blue-600">Terms & Conditions</span>
+                    <span className="cursor-pointer hover:text-blue-600">Disclaimer</span>
+                </div>
+            </footer>
+        );
+
+        // ----- PAGES -----
+
+        // Home (unchanged, with alternating sections)
+        const Home = () => {
+            const heroText = "Innovating Today for a Smarter Tomorrow";
+            const chars = heroText.split('');
+            return (
+                <div>
+                    <section className="relative min-h-[70vh] flex items-center overflow-hidden bg-gradient-to-b from-white to-blue-50 dark:from-[#020617] dark:to-[#0f172a]">
+                        <div className="absolute inset-0 -z-10">
+                            <div className="absolute top-20 left-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
+                            <div className="absolute bottom-20 right-20 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
+                        </div>
+                        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center w-full">
+                            <div>
+                                <h1 className="text-5xl sm:text-6xl font-bold leading-tight">
+                                    {chars.map((ch, i) => (
+                                        <span key={i} style={{ opacity: 0, display: 'inline-block', animation: `fadeIn 0.1s ${i*0.04}s forwards` }} className={ch === ' ' ? 'mr-1' : ''}>
+                                            {ch}
+                                        </span>
+                                    ))}
+                                </h1>
+                                <p className="text-xl text-gray-600 dark:text-gray-400 mt-6">Driven by Technology. <span className="text-blue-600">Defined by Trust.</span></p>
+                                <p className="text-lg text-gray-600 dark:text-gray-400 mt-4 max-w-lg">Empowering enterprises through next-generation IT solutions that combine intelligence, efficiency, and security.</p>
+                                <div className="mt-8 flex flex-wrap gap-4">
+                                    <a href="#services"><button className="px-8 py-4 bg-gradient-to-r from-blue-600 to-emerald-500 text-white rounded-full font-semibold shadow-lg shadow-blue-600/30 hover:shadow-blue-600/50 transition-all hover:scale-105">Explore Services →</button></a>
+                                    <a href="#projects"><button className="px-8 py-4 border-2 border-blue-600 text-blue-600 rounded-full font-semibold hover:bg-blue-600 hover:text-white transition-all hover:scale-105">View Projects →</button></a>
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                                {stats.map((s, i) => (
+                                    <div key={i} className="bg-white dark:bg-[#0F172A] p-6 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-800 text-center" style={{ animation: `fadeInUp 0.6s ${i*0.1}s forwards`, opacity: 0 }}>
+                                        <div className="text-4xl font-bold text-blue-600">
+                                            <CountUp end={s.value} duration={2.5} suffix="+" />
+                                        </div>
+                                        <p className="text-gray-600 dark:text-gray-400 mt-2">{s.label}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="py-24 bg-white dark:bg-[#020617]">
+                        <div className="max-w-7xl mx-auto px-6">
+                            <h2 className="text-4xl sm:text-5xl font-bold text-center mb-4">Shaping Smarter Businesses <br /><span className="gradient-text">with Technology and Trust</span></h2>
+                            <p className="text-center text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-12">At Astrawin India Pvt. Ltd., we enable enterprises to embrace digital transformation through intelligent technologies and strategic innovation.</p>
+                            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {whyChooseData.map((item, idx) => (
+                                    <div key={idx} className="bg-white dark:bg-[#0F172A] p-8 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-800 hover:border-blue-600 transition-all card-hover" style={{ animation: `fadeInUp 0.6s ${idx*0.1}s forwards`, opacity: 0 }}>
+                                        <div className="text-4xl mb-4">{item.icon}</div>
+                                        <h3 className="text-xl font-bold mb-2 group-hover:text-blue-600 transition-colors">{item.title}</h3>
+                                        <p className="text-gray-600 dark:text-gray-400">{item.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="services" className="py-24 section-alt">
+                        <div className="max-w-7xl mx-auto px-6">
+                            <h2 className="text-4xl sm:text-5xl font-bold text-center mb-4">Our <span className="gradient-text">Services</span></h2>
+                            <p className="text-center text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-12">Comprehensive technology solutions designed for enterprise success</p>
+                            <div className="swiper mySwiper py-12">
+                                <div className="swiper-wrapper">
+                                    {servicesData.map((svc, idx) => (
+                                        <div key={idx} className="swiper-slide max-w-xs">
+                                            <div className="bg-white dark:bg-[#0F172A] p-8 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800 text-center min-h-[280px]">
+                                                <div className="text-6xl mb-6">{svc.icon}</div>
+                                                <h3 className="text-2xl font-bold mb-3">{svc.name}</h3>
+                                                <p className="text-gray-600 dark:text-gray-400">{svc.desc}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="py-24">
+                        <div className="max-w-7xl mx-auto px-6">
+                            <div className="gradient-bg rounded-3xl p-12 text-center relative overflow-hidden">
+                                <div className="absolute inset-0 bg-white/5 backdrop-blur-sm" />
+                                <div className="relative z-10">
+                                    <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">Ready to Transform Your Business?</h2>
+                                    <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">Let's discuss how we can help you achieve success with our proven expertise.</p>
+                                    <a href="#contact"><button className="px-10 py-4 bg-white text-blue-600 rounded-full font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105">Talk To Us →</button></a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+
+        // About (unchanged)
+        const About = () => (
+            <div>
+                <section className="py-24 bg-white dark:bg-[#020617] text-center">
+                    <h1 className="text-5xl sm:text-6xl font-bold mb-6">About <span className="gradient-text">Astrawin</span></h1>
+                    <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">Founded with a vision to empower enterprises through innovation, Astrawin India Pvt. Ltd. is a technology-driven company delivering next-generation IT solutions that combine intelligence, efficiency, and security.</p>
+                </section>
+                <section className="py-24 section-alt">
+                    <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+                        {[
+                            { icon: '🎯', title: 'Mission', desc: 'Empower enterprises through innovative technology solutions that drive growth and efficiency.' },
+                            { icon: '👁️', title: 'Vision', desc: 'To be the most trusted technology partner for enterprises worldwide, enabling digital transformation.' },
+                            { icon: '💎', title: 'Core Values', desc: 'Integrity, Innovation, Excellence, Customer-Centricity, and Security-First approach.' }
+                        ].map((item, idx) => (
+                            <div key={idx} className="bg-white dark:bg-[#0F172A] p-8 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-800 text-center card-hover" style={{ animation: `fadeInUp 0.6s ${idx*0.2}s forwards`, opacity: 0 }}>
+                                <div className="text-5xl mb-4">{item.icon}</div>
+                                <h3 className="text-2xl font-bold mb-3">{item.title}</h3>
+                                <p className="text-gray-600 dark:text-gray-400">{item.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+                <section className="py-24 bg-white dark:bg-[#020617]">
+                    <div className="max-w-7xl mx-auto px-6">
+                        <h2 className="text-4xl sm:text-5xl font-bold text-center mb-12">Our <span className="gradient-text">Journey</span></h2>
+                        <div className="relative">
+                            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-600 to-emerald-500" />
+                            {timeline.map((item, idx) => (
+                                <div key={idx} className={`flex items-center mb-12 ${idx % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`} style={{ animation: `slideIn 0.6s ${idx*0.15}s forwards`, opacity: 0 }}>
+                                    <div className={`w-1/2 ${idx % 2 === 0 ? 'pr-12 text-right' : 'pl-12'}`}>
+                                        <div className="bg-white dark:bg-[#0F172A] p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-800">
+                                            <span className="text-3xl font-bold text-blue-600">{item.year}</span>
+                                            <h3 className="text-xl font-bold mt-2">{item.title}</h3>
+                                            <p className="text-gray-600 dark:text-gray-400 mt-2">{item.desc}</p>
+                                        </div>
+                                    </div>
+                                    <div className="w-4 h-4 bg-blue-600 rounded-full border-4 border-white dark:border-[#020617] z-10" />
+                                    <div className="w-1/2" />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            </div>
+        );
+
+        // Services (unchanged)
+        const Services = () => (
+            <div>
+                <section className="py-24 bg-white dark:bg-[#020617] text-center">
+                    <h1 className="text-5xl sm:text-6xl font-bold mb-6">Our <span className="gradient-text">Services</span></h1>
+                    <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">Comprehensive technology solutions designed to accelerate your digital transformation and drive sustainable business growth.</p>
+                </section>
+                <section className="py-24 section-alt">
+                    <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {servicesData.map((svc, idx) => (
+                            <div key={idx} className={`bg-white dark:bg-[#0F172A] p-8 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-800 card-hover ${idx % 2 === 0 ? 'slide-left' : 'slide-right'}`} style={{ transitionDelay: `${idx * 0.1}s` }}>
+                                <div className="text-5xl mb-4">{svc.icon}</div>
+                                <h3 className="text-2xl font-bold mb-3 group-hover:text-blue-600 transition-colors">{svc.name}</h3>
+                                <p className="text-gray-600 dark:text-gray-400">{svc.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+                <section className="py-24 bg-white dark:bg-[#020617]">
+                    <div className="max-w-7xl mx-auto px-6">
+                        <h2 className="text-4xl sm:text-5xl font-bold text-center mb-12">Why Choose <span className="gradient-text">Our Services</span></h2>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+                            {['Enhanced operational efficiency', 'Reduced technology costs', 'Improved security posture', 'Scalable solutions', 'Expert support team', 'Future-proof technology'].map((benefit, idx) => (
+                                <div key={idx} className="bg-white dark:bg-[#0F172A] p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-800 text-center fade-up">
+                                    <span className="text-3xl text-blue-600 mr-2">✓</span>
+                                    <span className="font-medium">{benefit}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            </div>
+        );
+
+        // Projects (with one-by-one reveal, shake, modal)
+        class Projects extends React.Component {
+            constructor(props) {
+                super(props);
+                this.state = { activeCategory: 'All', searchTerm: '', selectedProject: null };
+                this.categories = ['All', 'Automotive', 'Healthcare', 'Education', 'Manufacturing', 'Retail', 'Enterprise'];
+            }
+            render() {
+                const { activeCategory, searchTerm, selectedProject } = this.state;
+                const filtered = projectsData.filter(p => {
+                    const matchCat = activeCategory === 'All' || p.category === activeCategory;
+                    const matchSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase()) || p.desc.toLowerCase().includes(searchTerm.toLowerCase());
+                    return matchCat && matchSearch;
+                });
+                return (
+                    <div>
+                        <section className="py-24 bg-white dark:bg-[#020617] text-center">
+                            <h1 className="text-5xl sm:text-6xl font-bold mb-6">Our <span className="gradient-text">Projects</span></h1>
+                            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">Explore our portfolio of successful technology implementations across various industries.</p>
+                        </section>
+                        <section className="py-12 section-alt">
+                            <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row gap-6 items-center justify-between">
+                                <div className="flex flex-wrap gap-3">
+                                    {this.categories.map(cat => (
+                                        <button key={cat} onClick={() => this.setState({ activeCategory: cat })} className={`px-6 py-2 rounded-full font-medium transition-all ${activeCategory === cat ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30' : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700'}`}>
+                                            {cat}
+                                        </button>
+                                    ))}
+                                </div>
+                                <input type="text" placeholder="Search projects..." value={searchTerm} onChange={e => this.setState({ searchTerm: e.target.value })} className="px-6 py-3 rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#0F172A] text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all w-full md:w-64" />
+                            </div>
+                        </section>
+                        <section className="py-12 bg-white dark:bg-[#020617]">
+                            <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {filtered.map((p, idx) => (
+                                    <div key={idx} 
+                                         onClick={() => this.setState({ selectedProject: p })}
+                                         className="bg-white dark:bg-[#0F172A] rounded-3xl shadow-lg border border-gray-200 dark:border-gray-800 overflow-hidden card-hover shake-hover cursor-pointer fade-up" 
+                                         style={{ transitionDelay: `${idx * 0.05}s` }}>
+                                        <div className="p-6">
+                                            <div className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">{p.category}</div>
+                                            <h3 className="text-xl font-bold mb-2 group-hover:text-blue-600 transition-colors">{p.name}</h3>
+                                            <p className="text-gray-600 dark:text-gray-400 text-sm mb-3">{p.desc}</p>
+                                            <div className="text-xs text-gray-500"><span className="font-medium">Tech:</span> {p.tech}</div>
+                                            <div className="mt-3 text-blue-600 text-sm font-medium">Click for details →</div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            {filtered.length === 0 && <div className="text-center py-12"><p className="text-gray-600 dark:text-gray-400 text-lg">No projects found.</p></div>}
+                        </section>
+                        {selectedProject && <ProjectModal project={selectedProject} onClose={() => this.setState({ selectedProject: null })} />}
+                    </div>
+                );
+            }
+        }
+
+        // ----- NEW: Videos Page -----
+        const Videos = () => (
+            <div>
+                <section className="py-24 bg-white dark:bg-[#020617] text-center">
+                    <h1 className="text-5xl sm:text-6xl font-bold mb-6">Our <span className="gradient-text">Videos</span></h1>
+                    <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">Watch our latest technology insights and company updates.</p>
+                </section>
+                <section className="py-24 section-alt">
+                    <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {videoIds.map((id, idx) => (
+                            <div key={idx} className="bg-white dark:bg-[#0F172A] p-4 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-800 card-hover fade-up" style={{ transitionDelay: `${idx * 0.1}s` }}>
+                                <div className="video-container">
+                                    <iframe 
+                                        src={`https://www.youtube.com/embed/${id}`} 
+                                        title={`Video ${idx+1}`}
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowFullScreen>
+                                    </iframe>
+                                </div>
+                                <div className="mt-4 text-center font-medium">Video {idx+1}</div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            </div>
+        );
+
+        // Contact (with Queries Form)
+        class Contact extends React.Component {
+            constructor(props) {
+                super(props);
+                this.state = { name: '', email: '', phone: '', message: '' };
+                this.handleChange = this.handleChange.bind(this);
+                this.handleSubmit = this.handleSubmit.bind(this);
+            }
+            handleChange(e) {
+                this.setState({ [e.target.name]: e.target.value });
+            }
+            handleSubmit(e) {
+                e.preventDefault();
+                alert('Thank you for your query! We will get back to you soon.');
+                this.setState({ name: '', email: '', phone: '', message: '' });
+            }
+            render() {
+                return (
+                    <div>
+                        <section className="py-24 bg-white dark:bg-[#020617] text-center">
+                            <h1 className="text-5xl sm:text-6xl font-bold mb-6">Contact & <span className="gradient-text">Queries</span></h1>
+                            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">Have a question or an idea to explore? Fill in the form below and our team will get back to you shortly.</p>
+                        </section>
+                        <section className="py-24 section-alt">
+                            <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12">
+                                <div className="bg-white dark:bg-[#0F172A] p-8 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-800">
+                                    <h2 className="text-2xl font-bold mb-6">Queries Form</h2>
+                                    <form onSubmit={this.handleSubmit} className="space-y-4">
+                                        <input type="text" name="name" placeholder="Your Name" value={this.state.name} onChange={this.handleChange} required className="w-full px-6 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-[#020617] text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all" />
+                                        <input type="email" name="email" placeholder="Your Email" value={this.state.email} onChange={this.handleChange} required className="w-full px-6 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-[#020617] text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all" />
+                                        <input type="tel" name="phone" placeholder="Phone" value={this.state.phone} onChange={this.handleChange} className="w-full px-6 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-[#020617] text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all" />
+                                        <textarea name="message" placeholder="Your Query / Message" value={this.state.message} onChange={this.handleChange} required rows="4" className="w-full px-6 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-[#020617] text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all resize-none" />
+                                        <button type="submit" className="w-full px-8 py-4 bg-gradient-to-r from-blue-600 to-emerald-500 text-white rounded-full font-semibold shadow-lg shadow-blue-600/30 hover:shadow-blue-600/50 transition-all hover:scale-105">Submit Query →</button>
+                                    </form>
+                                </div>
+                                <div className="space-y-6">
+                                    <div className="bg-white dark:bg-[#0F172A] p-8 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-800"><div className="flex items-start gap-4"><span className="text-3xl text-blue-600">📞</span><div><h3 className="font-bold text-lg">Phone</h3><p className="text-gray-600 dark:text-gray-400">+91 7397729717</p></div></div></div>
+                                    <div className="bg-white dark:bg-[#0F172A] p-8 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-800"><div className="flex items-start gap-4"><span className="text-3xl text-blue-600">✉️</span><div><h3 className="font-bold text-lg">Email</h3><p className="text-gray-600 dark:text-gray-400">info@astrawinindia.com</p></div></div></div>
+                                    <div className="bg-white dark:bg-[#0F172A] p-8 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-800"><div className="flex items-start gap-4"><span className="text-3xl text-blue-600">📍</span><div><h3 className="font-bold text-lg">Address</h3><p className="text-gray-600 dark:text-gray-400">#232, 46th Street TVS Colony,<br />Anna Nagar West Extn,<br />Chennai – 600101, Tamil Nadu.</p></div></div></div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                );
+            }
+        }
+
+        // ----- APP (with new Videos route) -----
+        class App extends React.Component {
+            constructor(props) {
+                super(props);
+                this.state = { dark: localStorage.getItem('astrawin-theme') === 'dark' };
+                this.toggleTheme = this.toggleTheme.bind(this);
+            }
+            componentDidMount() {
+                document.documentElement.classList.toggle('dark', this.state.dark);
+                window.addEventListener('hashchange', () => this.forceUpdate());
+                this.observeElements();
+            }
+            observeElements() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, { threshold: 0.2 });
+                document.querySelectorAll('.fade-up, .slide-left, .slide-right').forEach(el => observer.observe(el));
+            }
+            componentDidUpdate() {
+                this.observeElements();
+            }
+            toggleTheme() {
+                this.setState(prev => ({ dark: !prev.dark }));
+            }
+            render() {
+                const hash = window.location.hash || '#/';
+                let page;
+                if (hash.includes('about')) page = <About />;
+                else if (hash.includes('services')) page = <Services />;
+                else if (hash.includes('projects')) page = <Projects />;
+                else if (hash.includes('videos')) page = <Videos />;
+                else if (hash.includes('contact')) page = <Contact />;
+                else page = <Home />;
+
+                return (
+                    <div className="min-h-screen bg-white dark:bg-[#020617] text-gray-900 dark:text-gray-100 transition-colors duration-300">
+                        <ScrollProgress />
+                        <Navbar dark={this.state.dark} toggleTheme={this.toggleTheme} />
+                        <main className="pt-20">
+                            {page}
+                        </main>
+                        <Footer />
+                        <BackToTop />
+                    </div>
+                );
+            }
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+        // ---- INIT SWIPER ----
+        setTimeout(() => {
+            if (typeof Swiper !== 'undefined') {
+                new Swiper('.mySwiper', {
+                    effect: 'coverflow',
+                    grabCursor: true,
+                    centeredSlides: true,
+                    slidesPerView: 'auto',
+                    coverflowEffect: { rotate: 50, stretch: 0, depth: 100, modifier: 1, slideShadows: true },
+                    autoplay: { delay: 3000, disableOnInteraction: false },
+                });
+            }
+        }, 500);
+
+        // ---- SMOOTH SCROLL FOR NON-ROUTE ANCHORS ----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                if (href.startsWith('#/') || ['#about','#services','#projects','#videos','#contact'].includes(href)) return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
